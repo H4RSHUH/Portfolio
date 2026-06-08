@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ====== BASE STYLES ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #38bdf844 #0B0F19;
+}
+
+body {
+  background-color: #0B0F19;
+  color: #e2e8f0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+  background: #38bdf844;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf866;
+}
+
+/* ====== BLUEPRINT DOT-GRID BACKGROUND ====== */
+.blueprint-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.blueprint-grid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(circle, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 84px 84px;
+}
+
+/* ====== GLOW EFFECTS ====== */
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), transparent 50%, rgba(16, 185, 129, 0.3));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.glow-border:hover::before {
+  opacity: 1;
+}
+
+/* Pulsing skill highlight */
+.skill-pulse {
+  animation: skillPulse 1.5s ease-in-out infinite;
+}
+@keyframes skillPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(56, 189, 248, 0.3), 0 0 10px rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.5) !important;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.5), 0 0 40px rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.8) !important;
+  }
+}
+
+/* ====== TYPING CURSOR ====== */
+.typing-cursor::after {
+  content: '▊';
+  animation: blink 1s step-end infinite;
+  color: #38bdf8;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ====== GLASS PANEL ====== */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ====== HERO SEPARATOR ====== */
+.hero-separator {
+  display: inline-block;
+  width: 2px;
+  height: 0.65em;
+  margin: 0 0.65em;
+  vertical-align: middle;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #38bdf8, #10b981);
+  box-shadow:
+    0 0 8px rgba(56, 189, 248, 0.6),
+    0 0 20px rgba(56, 189, 248, 0.25);
+  animation: separatorGlow 2.5s ease-in-out infinite alternate;
+  will-change: box-shadow, opacity;
+}
+
+@keyframes separatorGlow {
+  0% {
+    box-shadow:
+      0 0 6px rgba(56, 189, 248, 0.4),
+      0 0 14px rgba(56, 189, 248, 0.15);
+    opacity: 0.85;
+  }
+  100% {
+    box-shadow:
+      0 0 12px rgba(56, 189, 248, 0.7),
+      0 0 28px rgba(56, 189, 248, 0.3);
+    opacity: 1;
+  }
+}
+
+/* ====== SKILL TAG CLEANUP ====== */
+.skill-tag {
+  list-style: none !important;
+}
+.skill-tag::before,
+.skill-tag::after {
+  content: none !important;
+  display: none !important;
+}
+ul, ol {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* ====== CUSTOM SELECTION ====== */
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #ffffff;
+}
+
+/* ====== CONNECTOR LINE ====== */
+.connector-line {
+  position: relative;
+}
+
+/* ====== NODE BLOCK ====== */
+.node-block {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .blueprint-grid {
+    background-size: 20px 20px;
+  }
+  .blueprint-grid::after {
+    background-size: 60px 60px;
+  }
+}
+
+/* ====== SCROLLBAR THIN ====== */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #38bdf833 transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #38bdf833;
+  border-radius: 2px;
+}
+
+/* ====== PROGRESS BAR ====== */
+#scroll-progress-bar {
+  will-change: transform, opacity;
+}
+
+/* ====== TERMINAL STREAM ====== */
+.stream-blink {
+  animation: blink 0.8s step-end infinite;
+}

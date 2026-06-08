@@ -1,8 +1,9 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './context/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
@@ -34,11 +35,11 @@ export default {
           DEFAULT: 'rgba(56, 189, 248, 0.12)',
           bright: 'rgba(56, 189, 248, 0.25)',
           matrix: 'rgba(16, 185, 129, 0.12)',
-        }
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: ['var(--font-jetbrains)', 'JetBrains Mono', 'Fira Code', 'monospace'],
+        mono: ['var(--font-jetbrains)', 'JetBrains Mono', 'Fira Code', 'monospace'],
       },
       animation: {
         'pulse-slow': 'pulse 3s ease-in-out infinite',
@@ -79,7 +80,7 @@ export default {
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
-        }
+        },
       },
       backgroundImage: {
         'grid-pattern': `
@@ -89,8 +90,8 @@ export default {
       },
       backgroundSize: {
         'grid': '40px 40px',
-      }
+      },
     },
   },
   plugins: [],
-}
+};
