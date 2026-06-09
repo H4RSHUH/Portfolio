@@ -8,7 +8,6 @@ const STAT_ITEMS = [
   { label: 'Problems Solved', value: PROFILE.stats.cpProblems, suffix: '+', decimal: false },
   { label: 'LeetCode Streak', value: PROFILE.stats.leetcodeStreak, suffix: ' Days', decimal: false },
   { label: 'Badges', value: 5, decimal: false },
-  { label: 'CGPA', value: PROFILE.stats.cgpa, suffix: '', decimal: true },
 ];
 
 function AnimatedCounter({ value, suffix, decimal, active }) {
@@ -89,7 +88,7 @@ export default function Stats() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+          className="grid grid-cols-3 gap-4"
           style={{ willChange: 'transform, opacity' }}
         >
           {STAT_ITEMS.map((s) => (

@@ -22,7 +22,7 @@ function getStaticResponse(input) {
     return `╔══════════════════════════════════╗\n║   SKILL INVENTORY v2.0          ║\n╚══════════════════════════════════╝\n\n${skillLines}\n\n  └─ Total: ${Object.values(SKILLS).reduce((a, c) => a + c.items.length, 0)} technologies loaded.`;
   }
   if (cmd === '/stats' || cmd === 'stats') {
-    return `📊 Competitive Programming Stats\n\n  ├─ Problems Solved: 700+\n  ├─ LeetCode Streak: 150 Days\n  ├─ LeetCode Badges: 50 Days, 100 Days\n  └─ CGPA: ${PROFILE.education.cgpa} @ ${PROFILE.education.institution}`;
+    return `📊 Competitive Programming Stats\n\n  ├─ Problems Solved: 700+\n  ├─ LeetCode Streak: 150 Days\n  └─ LeetCode Badges: 50 Days, 100 Days`;
   }
   if (cmd === '/about' || cmd === 'about') {
     return `Hey! I'm ${PROFILE.name}, a ${PROFILE.education.degree} student at ${PROFILE.education.institution} (Batch ${PROFILE.education.batch}).\n\nI specialize in building full-stack applications powered by AI — from RAG pipelines with LangChain & Qdrant to real-time chat systems with Gemini API.\n\nBased in ${PROFILE.location}.`;

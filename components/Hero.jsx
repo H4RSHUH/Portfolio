@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MapPin, GraduationCap } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { PROFILE } from '@/lib/data';
 import Terminal from '@/components/Terminal';
 
@@ -59,27 +59,7 @@ export default function Hero() {
          MERN-Stack Developer passionate about DSA and AI.
         </motion.p>
 
-        {/* Education meta row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.45 }}
-          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-2 mb-10"
-          style={{ willChange: 'transform, opacity' }}
-        >
-          <span className="flex items-center gap-1.5 text-sm font-mono text-gray-500">
-            <GraduationCap size={14} className="text-matrix/60" />
-            {PROFILE.education.institution}
-          </span>
-          <span className="text-gray-700">•</span>
-          <span className="text-sm font-mono text-gray-500">
-            Batch {PROFILE.education.batch}
-          </span>
-          <span className="text-gray-700">•</span>
-          <span className="text-sm font-mono text-gray-500">
-            CGPA: <span className="text-cyber">{PROFILE.education.cgpa}</span>
-          </span>
-        </motion.div>
+
 
         {/* Terminal */}
         <motion.div
