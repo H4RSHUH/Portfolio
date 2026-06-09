@@ -26,8 +26,6 @@ Jind, Haryana, India
 
 Email: [harsh.garg.cs@gmail.com](mailto:harsh.garg.cs@gmail.com)
 
-Phone: +91-8199010960
-
 GitHub: H4RSHH
 
 LinkedIn: harsh-3055-garg
