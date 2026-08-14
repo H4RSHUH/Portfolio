@@ -159,7 +159,7 @@ export default function Contact() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <p className="text-xs font-mono text-gray-600">
             <span className="text-cyber/40">&lt;/&gt;</span>{' '}
-            Built by <span className="text-gray-400">Harsh</span> · 2026 · Deployed on Vercel
+            Built by <span className="text-gray-400">Harsh</span> · 2026
           </p>
           <p className="text-xs font-mono text-gray-700">
             © {new Date().getFullYear()} — All systems operational
