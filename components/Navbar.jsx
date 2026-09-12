@@ -44,6 +44,8 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
+                target={item.target}
+                rel={item.rel}
                 id={`nav-${item.label.toLowerCase()}`}
                 className="relative px-4 py-2 text-sm font-mono text-gray-400 hover:text-cyber transition-colors duration-300 group"
               >
@@ -110,6 +112,8 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
+              target={item.target}
+              rel={item.rel}
               onClick={() => setMobileOpen(false)}
               className="block px-4 py-2.5 text-sm font-mono text-gray-400 hover:text-cyber hover:bg-cyber/5 rounded-lg transition-all"
             >
